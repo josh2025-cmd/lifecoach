@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <!-- 页面编码和视口设置 -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Life Coach - 你的人生导师</title>
+    
+    <!-- 引入样式文件 -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- 引入字体图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 主容器 -->
+    <div class="app-container">
+        
+        <!-- 头部区域 -->
+        <header class="header">
+            <div class="header-content">
+                <!-- Logo和标题 -->
+                <div class="logo">
+                    <i class="fas fa-seedling"></i>
+                    <h1>AI Life Coach</h1>
+                </div>
+                <!-- 副标题 -->
+                <p class="subtitle">你的人生导师，陪伴你成长</p>
+            </div>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            
+            <!-- 欢迎区域 - 初始显示 -->
+            <section id="welcome-section" class="welcome-section">
+                <div class="welcome-card">
+                    <div class="welcome-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h2>欢迎来到 AI Life Coach</h2>
+                    <p>我是你的专属人生导师，在这里倾听你的困惑，</p>
+                    <p>为你提供建议，帮助你成为更好的自己。</p>
+                    <div class="suggestion-chips">
+                        <button class="chip" onclick="setInput('我最近感到压力很大，不知道该怎么办')">
+                            <i class="fas fa-cloud"></i>
+                            压力管理
+                        </button>
+                        <button class="chip" onclick="setInput('我想设定一些人生目标，但不知道从何开始')">
+                            <i class="fas fa-bullseye"></i>
+                            目标设定
+                        </button>
+                        <button class="chip" onclick="setInput('我在人际关系中遇到了一些困难')">
+                            <i class="fas fa-users"></i>
+                            人际关系
+                        </button>
+                        <button class="chip" onclick="setInput('我想提升自己的自信心')">
+                            <i class="fas fa-star"></i>
+                            自信心
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 聊天区域 - 对话显示 -->
+            <section id="chat-section" class="chat-section">
+                <div id="chat-messages" class="chat-messages">
+                    <!-- 消息将动态插入这里 -->
+                </div>
+            </section>
+
+        </main>
+
+        <!-- 输入区域 -->
+        <footer class="input-area">
+            <div class="input-container">
+                <!-- 输入框 -->
+                <textarea 
+                    id="message-input" 
+                    class="message-input" 
+                    placeholder="分享你的想法、困惑或目标..."
+                    rows="1"
+                ></textarea>
+                
+                <!-- 发送按钮 -->
+                <button id="send-btn" class="send-btn" onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            
+            <!-- 提示文字 -->
+            <p class="input-hint">
+                <i class="fas fa-shield-alt"></i>
+                你的对话是私密的，AI会用心倾听并给予建议
+            </p>
+        </footer>
+
+        <!-- 加载动画 -->
+        <div id="loading" class="loading-overlay">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p>AI正在思考...</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 引入JavaScript文件 -->
+    <script src="js/app.js"></script>
+</body>
+</html>
