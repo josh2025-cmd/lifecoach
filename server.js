@@ -3,6 +3,11 @@
  * 功能：处理前端请求，代理调用火山方舟DeepSeek R1 API
  */
 
+// 加载环境变量（本地开发时使用 .env 文件）
+if (process.env.NODE_ENV !== 'production') {
+    require('dotenv').config();
+}
+
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
@@ -11,12 +16,19 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// 火山方舟API配置
+// 火山方舟API配置 - 从环境变量读取
 const API_CONFIG = {
-    baseURL: 'https://ark.cn-beijing.volces.com/api/v3',
-    apiKey: 'ee111c37-c820-4e24-bd2d-fb2291336b6a',
-    model: 'doubao-seed-2-0-pro-260215'
+    baseURL: process.env.ARK_API_BASE_URL || 'https://ark.cn-beijing.volces.com/api/v3',
+    apiKey: process.env.ARK_API_KEY,
+    model: process.env.ARK_MODEL_ID || 'doubao-seed-2-0-pro-260215'
 };
+
+// 检查必需的API密钥
+if (!API_CONFIG.apiKey) {
+    console.error('错误: 缺少ARK_API_KEY环境变量');
+    console.error('请在Vercel环境变量中设置ARK_API_KEY');
+    process.exit(1);
+}
 
 // 启用CORS，允许前端访问
 app.use(cors());
